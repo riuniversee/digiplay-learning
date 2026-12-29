@@ -1,83 +1,151 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Masuk - Portal Pembelajaran Digital</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk — Spreadsheet LMS</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f172a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='18' font-weight='700' fill='white'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
 </head>
-<body class="login-body">
-
-    <div class="login-card">
-        <div class="login-logo">
-            <svg width="48" height="48" viewBox="0 0 64 64" fill="none">
-                <rect x="14" y="10" width="24" height="32" rx="3" fill="#4ADE80"/>
-                <rect x="20" y="16" width="24" height="32" rx="3" fill="#F87171"/>
-                <rect x="26" y="22" width="24" height="32" rx="3" fill="#3B82F6"/>
-                <rect x="35" y="29" width="10" height="4" rx="1" fill="#DBEAFE"/>
-            </svg>
-        </div>
-        <h1 class="login-title">DigiPlay Learning</h1>
-        <p class="login-subtitle">Silakan masuk untuk mengakses fasilitas animasi 3D dan melacak progres belajar</p>
-
-        <form id="login-form" onsubmit="handleLogin(event)">
-            <div class="form-group">
-                <label for="nama">Nama Lengkap</label>
-                <input type="text" id="nama" placeholder="Masukkan nama Anda..." required>
-            </div>
-
-            <div class="form-group">
-                <label for="nim">Absen</label>
-                <input type="text" id="nim" placeholder="Contoh: 01" required>
-            </div>
-
-            <div class="form-group">
-                <label for="role">Masuk Sebagai</label>
-                <select id="role">
-                    <option value="Siswa">Siswa / Peserta Didik</option>
-                    <option value="Guru">Guru / Pengajar (Mode Kelola Materi)</option>
-                </select>
-            </div>
-
-            <button type="submit" class="btn-primary btn-block">Masuk ke Portal →</button>
-        </form>
-
-        <div class="quick-login">
-            <span>Akses Cepat Demo:</span>
-            <button type="button" class="btn-outline" onclick="quickLogin('Guru')">Demo Guru</button>
-            <button type="button" class="btn-outline" onclick="quickLogin('Pengembang')">Demo Pengembang</button>
-        </div>
+<body class="auth-page">
+  <main class="auth-card">
+    <div class="auth-header">
+      <div class="brand-mark">L</div>
+      <h1>Masuk ke LMS</h1>
+      <p>Pilih peran Anda untuk melanjutkan ke portal pembelajaran</p>
     </div>
 
-    <script>
-        if (localStorage.getItem('userSession')) {
-            window.location.href = 'dashboard.html';
-        }
+    <div class="role-tabs" role="tablist" aria-label="Pilih Peran">
+      <button
+        type="button"
+        id="tab-student"
+        class="role-tab active"
+        role="tab"
+        aria-selected="true"
+      >
+        Siswa
+      </button>
+      <button
+        type="button"
+        id="tab-admin"
+        class="role-tab"
+        role="tab"
+        aria-selected="false"
+      >
+        Admin
+      </button>
+    </div>
 
-        function handleLogin(e) {
-            e.preventDefault();
-            const nama = document.getElementById('nama').value.trim();
-            const nim = document.getElementById('nim').value.trim();
-            const role = document.getElementById('role').value;
+    <div id="mode-info" class="alert alert-info hidden"></div>
+    <div id="login-error" class="alert alert-error hidden" role="alert"></div>
 
-            const session = { nama, nim, role };
-            localStorage.setItem('userSession', JSON.stringify(session));
-            window.location.href = 'dashboard.html';
-        }
+    <!-- FORM SISWA: HANYA KELAS, NAMA, ABSEN -->
+    <form id="student-form" class="form-stack">
+      <div class="field">
+        <label for="student-class">Kelas</label>
+        <input
+          id="student-class"
+          name="class_name"
+          type="text"
+          class="input"
+          placeholder="Contoh: 5A"
+          required
+        />
+      </div>
 
-        function quickLogin(tipeDemo) {
-            let session;
-            if (tipeDemo === 'Guru') {
-                session = { nama: 'Guru', nim: 'NIP. 19880520', role: 'Guru' };
-            } else {
-                session = { nama: 'Pengembang', nim: 'DEV-2026-01', role: 'Pengembang' };
-            }
-            localStorage.setItem('userSession', JSON.stringify(session));
-            window.location.href = 'dashboard.html';
-        }
-    </script>
+      <div class="field">
+        <label for="student-name">Nama Lengkap</label>
+        <input
+          id="student-name"
+          name="name"
+          type="text"
+          class="input"
+          placeholder="Masukkan nama Anda..."
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="student-absen">Nomor Absen</label>
+        <input
+          id="student-absen"
+          name="absen"
+          type="text"
+          class="input"
+          placeholder="Contoh: 01"
+          required
+        />
+      </div>
+
+      <button type="submit" id="student-submit-btn" class="btn btn-primary btn-block">
+        Masuk sebagai Siswa →
+      </button>
+    </form>
+
+    <!-- FORM ADMIN: LOGIN EMAIL & PASSWORD -->
+    <form id="admin-form" class="form-stack hidden">
+      <div class="field">
+        <label for="admin-email">Email Admin</label>
+        <input
+          id="admin-email"
+          name="email"
+          type="email"
+          class="input"
+          placeholder="admin@lms.id"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="admin-password">Password</label>
+        <div class="input-password-wrap">
+          <input
+            id="admin-password"
+            name="password"
+            type="password"
+            class="input"
+            placeholder="Masukkan password admin"
+            autocomplete="current-password"
+            required
+          />
+          <button
+            type="button"
+            id="toggle-password"
+            class="toggle-password-btn"
+            aria-label="Tampilkan atau sembunyikan password"
+          >
+            Lihat
+          </button>
+        </div>
+      </div>
+
+      <button type="submit" id="admin-submit-btn" class="btn btn-primary btn-block">
+        Masuk sebagai Admin →
+      </button>
+    </form>
+
+    <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-color);">
+      <a href="dashboard.html" class="btn btn-outline btn-block">
+        Lanjut Tanpa Login (Lihat Materi) →
+      </a>
+    </div>
+
+    <div id="preview-credentials" class="demo-box hidden">
+      <strong>Pratinjau Lokal:</strong>
+      <div style="margin-top: 6px; display: grid; gap: 4px;">
+        <div>Siswa: isi Kelas (<code>5A</code>), Nama (<code>Siti Siswa</code>), Absen (<code>01</code>) atau data baru.</div>
+        <div>Admin: <code>admin@lms.id</code> / <code>admin123</code></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script type="module" src="js/login.js"></script>
 </body>
 </html>
